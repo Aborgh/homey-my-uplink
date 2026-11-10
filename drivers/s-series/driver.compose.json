@@ -1,4 +1,5 @@
 {
+  "deprecated": true,
   "name": {
     "en": "Nibe S-Series Heatpump",
     "sv": "Nibe S-Series Heatpump",
@@ -38,7 +39,6 @@
         "nl": "Gemiddeld buiten"
       }
     },
-
     "measure_temperature.supply_line": {
       "title": {
         "en": "Supply line",

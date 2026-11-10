@@ -18,7 +18,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=heatpump|f1155"
+      "filter": "driver_id=heatpump|f-smo20|f-smo40|f-vvm225|f-vvm310|f-vvm320|f-vvm325|f-vvm500|f1145|f1155|f1245|f1255|f1345|f1355|f370|f470|f730|f750"
     }
   ]
 }

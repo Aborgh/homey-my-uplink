@@ -5,6 +5,11 @@ import {MyUplinkOAuth2Client} from "./lib/api/my-uplink-o-auth2-client.mjs";
 import FSeriesParameterIds from "./lib/models/f-series-parameter-enum.mjs";
 import SSeriesParameterIds from "./lib/models/s-series-parameter-enum.mjs";
 
+// Model drivers resolve parameters by key; legacy drivers need the raw parameter ID.
+function setValue(device, key, value, legacyParameterId) {
+    return device.setValue ? device.setValue(key, value) : device.setParameterValue(legacyParameterId, value);
+}
+
 class NibeHeatpumpApp extends OAuth2App {
     static OAUTH2_CLIENT = MyUplinkOAuth2Client;
     static OAUTH2_DEBUG = false;
@@ -30,11 +35,11 @@ class NibeHeatpumpApp extends OAuth2App {
 
             this.log(`Setting heating curve to ${value} on device ${device.getName()}`);
 
-            // Get the appropriate parameter ID depending on the device type
-            const paramId = device.constructor.name === 'SSeriesDevice'
-                ? SSeriesParameterIds.HEATING_OFFSET
-                : FSeriesParameterIds.HEATING_CURVE;
-            await device.setParameterValue(paramId, Number(value));
+            // The S-series cloud ID for the heating curve is unknown; never write the curve to the offset.
+            if (device.constructor.name === 'SSeriesDevice') {
+                throw new Error('Heating curve is not supported for this device');
+            }
+            await setValue(device, 'heating_curve', Number(value), FSeriesParameterIds.HEATING_CURVE);
             return true;
         });
 
@@ -80,7 +85,7 @@ class NibeHeatpumpApp extends OAuth2App {
 
             const value = tempLuxState === "1";
             this.log(`Setting temporary luxury to ${value ? 'on' : 'off'} on device ${device.getName()}`);
-            await device.setParameterValue(FSeriesParameterIds.TEMPORARY_LUX, Number(tempLuxState));
+            await setValue(device, 'state_button.temp_lux', Number(tempLuxState), FSeriesParameterIds.TEMPORARY_LUX);
             await device.setCapabilityValue('state_button.temp_lux', value);
             return true;
         });
@@ -96,7 +101,7 @@ class NibeHeatpumpApp extends OAuth2App {
 
             const value = ventBoostState === "1";
             this.log(`Setting ventilation boost to ${value ? 'on' : 'off'} on device ${device.getName()}`);
-            await device.setParameterValue(FSeriesParameterIds.INCREASED_VENTILATION, Number(ventBoostState));
+            await setValue(device, 'state_button.ventilation_boost', Number(ventBoostState), FSeriesParameterIds.INCREASED_VENTILATION);
             await device.setCapabilityValue('state_button.ventilation_boost', value);
             return true;
         });
@@ -116,7 +121,7 @@ class NibeHeatpumpApp extends OAuth2App {
                 ? SSeriesParameterIds.DEGREE_MINUTES
                 : FSeriesParameterIds.DEGREE_MINUTES;
 
-            await device.setParameterValue(paramId, Number(value));
+            await setValue(device, 'measure_degree_minutes', Number(value), paramId);
             return true;
         });
 
@@ -135,14 +140,14 @@ class NibeHeatpumpApp extends OAuth2App {
                 ? SSeriesParameterIds.HEATING_OFFSET
                 : FSeriesParameterIds.OFFSET_CLIMATE_SYSTEM_1;
 
-            await device.setParameterValue(paramId, Number(value));
+            await setValue(device, 'heating_offset', Number(value), paramId);
             return true;
         });
 
         // Set max electrical addition action
         const setMaxElectricalAddAction = this.homey.flow.getActionCard('set-max-electrical-add');
         setMaxElectricalAddAction.registerArgumentAutocompleteListener('power', async (query, args) => {
-            const options = args.device.getActionEnumOptions(FSeriesParameterIds.SET_MAX_ELECTRICAL_ADD);
+            const options = await args.device.getActionEnumOptions(FSeriesParameterIds.SET_MAX_ELECTRICAL_ADD);
             return options.filter(o => o.name.toLowerCase().includes(query.toLowerCase()));
         });
         setMaxElectricalAddAction.registerRunListener(async (args, state) => {
@@ -232,7 +237,7 @@ class NibeHeatpumpApp extends OAuth2App {
 
             // Get the heating curve offset value from device settings
             const settings = await device.getSettings();
-            const currentValue = settings.heating_offset_climate_system_1;
+            const currentValue = settings.heating_offset ?? settings.heating_offset_climate_system_1;
 
             if (typeof currentValue !== 'number') {
                 throw new Error('Heating curve offset value not available');
