@@ -58,5 +58,6 @@
   "pool 2": "pool 2",
   "com.err.slave": "kommunikationsfejl slave",
   "Com.flt GP12": "kommunikationsfejl GP12",
-  "not docked": "ikke tilsluttet"
+  "not docked": "ikke tilsluttet",
+  "fireplace_mode_not_supported": "Varmepumpen rapporterer ingen ventilationstilstand, så pejsetilstand er ikke tilgængelig."
 }

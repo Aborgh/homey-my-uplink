@@ -1344,8 +1344,7 @@
         "measure_degree_minutes",
         "measure_compressor_starts",
         "meter_power",
-        "status_compressor",
-        "state_button.temp_lux"
+        "status_compressor"
       ],
       "capabilitiesOptions": {
         "target_temperature.room": {
@@ -1511,15 +1510,6 @@
             "da": "Strøm Fase 3 (BE3)",
             "no": "Strøm Fase 3 (BE3)",
             "nl": "Stroom Fase 3 (BE3)"
-          }
-        },
-        "state_button.temp_lux": {
-          "title": {
-            "en": "Temporary luxury",
-            "sv": "Tillfällig lyx",
-            "da": "Midlertidig luksus",
-            "no": "Midlertidig luksus",
-            "nl": "Tijdelijk luxe"
           }
         }
       },
@@ -2630,6 +2620,15 @@
             "nl": "Snel water verwarmen"
           }
         },
+        "state_button.fireplace_mode": {
+          "title": {
+            "en": "Fireplace mode",
+            "sv": "Kaminläge",
+            "no": "Peismodus",
+            "da": "Pejsetilstand",
+            "nl": "Haardmodus"
+          }
+        },
         "measure_temperature.suction_gas": {
           "title": {
             "en": "Suction gas",
@@ -2805,6 +2804,55 @@
           },
           "min": 5,
           "value": 5
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Advanced settings",
+            "sv": "Avancerade inställningar",
+            "no": "Avanserte innstillinger",
+            "da": "Avancerede indstillinger",
+            "nl": "Geavanceerde instellingen"
+          },
+          "children": [
+            {
+              "id": "fireplace_mode_enabled",
+              "type": "checkbox",
+              "label": {
+                "en": "Show fireplace mode button",
+                "sv": "Visa knapp för kaminläge",
+                "no": "Vis knapp for peismodus",
+                "da": "Vis knap for pejsetilstand",
+                "nl": "Knop voor haardmodus tonen"
+              },
+              "hint": {
+                "en": "Fireplace mode sets the ventilation to Speed 1 for a while, then restores the previous ventilation mode. Gives a better draft when lighting a wood stove. Set Speed 1 to 0% in the heat pump to turn the fan off.",
+                "sv": "Kaminläge sätter ventilationen på Hastighet 1 en stund och återställer sedan det tidigare ventilationsläget. Ger bättre drag när du tänder brasan. Sätt Hastighet 1 till 0 % i värmepumpen för att stänga av fläkten.",
+                "no": "Peismodus setter ventilasjonen på Hastighet 1 en stund, og gjenoppretter deretter forrige ventilasjonsmodus. Gir bedre trekk når du tenner i peisen. Sett Hastighet 1 til 0 % i varmepumpen for å slå av viften.",
+                "da": "Pejsetilstand sætter ventilationen på Hastighed 1 et stykke tid og gendanner derefter den tidligere ventilationstilstand. Giver bedre træk, når du tænder op i pejsen. Sæt Hastighed 1 til 0 % i varmepumpen for at slukke ventilatoren.",
+                "nl": "Haardmodus zet de ventilatie een tijdje op Snelheid 1 en herstelt daarna de vorige ventilatiemodus. Geeft betere trek bij het aansteken van de houtkachel. Stel Snelheid 1 in op 0% in de warmtepomp om de ventilator uit te zetten."
+              },
+              "value": false
+            },
+            {
+              "id": "fireplace_mode_minutes",
+              "type": "number",
+              "label": {
+                "en": "Fireplace mode duration",
+                "sv": "Tid för kaminläge",
+                "no": "Varighet for peismodus",
+                "da": "Varighed for pejsetilstand",
+                "nl": "Duur van haardmodus"
+              },
+              "units": {
+                "en": "min"
+              },
+              "value": 20,
+              "min": 1,
+              "max": 240,
+              "step": 1
+            }
+          ]
         },
         {
           "type": "group",

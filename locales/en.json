@@ -1,1 +1,3 @@
-{}
+{
+  "fireplace_mode_not_supported": "This heat pump does not report a ventilation mode, so fireplace mode is not available."
+}

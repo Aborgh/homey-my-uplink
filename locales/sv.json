@@ -58,5 +58,6 @@
   "pool 2": "pool 2",
   "com.err.slave": "kommunikationsfel slav",
   "Com.flt GP12": "kommunikationsfel GP12",
-  "not docked": "ej ansluten"
+  "not docked": "ej ansluten",
+  "fireplace_mode_not_supported": "Värmepumpen rapporterar inget ventilationsläge, så kaminläge är inte tillgängligt."
 }

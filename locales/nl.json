@@ -58,5 +58,6 @@
   "pool 2": "zwembad 2",
   "com.err.slave": "communicatiefout slave",
   "Com.flt GP12": "communicatiefout GP12",
-  "not docked": "niet aangesloten"
+  "not docked": "niet aangesloten",
+  "fireplace_mode_not_supported": "Deze warmtepomp meldt geen ventilatiemodus, dus haardmodus is niet beschikbaar."
 }

@@ -38,7 +38,6 @@
         "nl": "Gemiddeld buiten"
       }
     },
-
     "measure_temperature.supply_line": {
       "title": {
         "en": "Supply line",
@@ -64,6 +63,15 @@
         "no": "Hurtig varmtvannsberedning",
         "da": "Hurtig vandopvarmning",
         "nl": "Snel water verwarmen"
+      }
+    },
+    "state_button.fireplace_mode": {
+      "title": {
+        "en": "Fireplace mode",
+        "sv": "Kaminläge",
+        "no": "Peismodus",
+        "da": "Pejsetilstand",
+        "nl": "Haardmodus"
       }
     },
     "measure_temperature.suction_gas": {

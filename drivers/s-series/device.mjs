@@ -7,6 +7,7 @@ import {PowerCalculator} from "../../lib/helpers/power-calculator.mjs";
 import SSeriesParameterIds from "../../lib/models/s-series-parameter-enum.mjs";
 import sSeriesParameterMap from "../../lib/models/s-series-parameter-map.mjs";
 import RequestQueueHelper from "../../lib/helpers/request-queue.mjs";
+import FireplaceMode from "../../lib/helpers/fireplace-mode.mjs";
 import {buildEffectiveParameters, sSeriesOverrideConfig} from "../../lib/helpers/parameter-override.mjs";
 
 /**
@@ -138,6 +139,9 @@ ${"#".repeat(deviceInfoHeader.length)}
 
             // Set up capability listeners
             await this.setupCapabilityListeners();
+
+            this.fireplaceMode = new FireplaceMode(this);
+            await this.fireplaceMode.init();
 
             // Start polling
             this.startPolling();
@@ -566,6 +570,10 @@ ${"#".repeat(deviceInfoHeader.length)}
                 await this.fetchAndSetDataPoints(this._effectiveMonitored);
             }
 
+            if (changedKeys.includes('fireplace_mode_enabled')) {
+                await this.fireplaceMode.applySetting(newSettings.fireplace_mode_enabled);
+            }
+
             // Handle heat pump settings
             await this.settingsManager.handleSettingsUpdate(oldSettings, newSettings, changedKeys);
 
@@ -606,6 +614,7 @@ ${"#".repeat(deviceInfoHeader.length)}
         if (this.requestQueue) {
             this.requestQueue.clearQueue();
         }
+        this.fireplaceMode?.clearTimer();
     }
 }
 

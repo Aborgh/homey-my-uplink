@@ -58,5 +58,6 @@
   "pool 2": "basseng 2",
   "com.err.slave": "kommunikasjonsfeil slave",
   "Com.flt GP12": "kommunikasjonsfeil GP12",
-  "not docked": "ikke tilkoblet"
+  "not docked": "ikke tilkoblet",
+  "fireplace_mode_not_supported": "Varmepumpen rapporterer ingen ventilasjonsmodus, så peismodus er ikke tilgjengelig."
 }
