@@ -1,0 +1,43 @@
+{
+  "title": {
+    "en": "Heat pump status changed",
+    "sv": "Värmepumpsstatus ändrad",
+    "da": "Varmepumpestatus ændret",
+    "no": "Varmepumpestatus endret",
+    "nl": "Warmtepompstatus gewijzigd"
+  },
+  "hint": {
+    "en": "Runs when the heat pump switches between e.g. heating, hot water and off.",
+    "sv": "Körs när värmepumpen växlar mellan t.ex. värme, varmvatten och av.",
+    "da": "Kører når varmepumpen skifter mellem f.eks. varme, varmt vand og slukket.",
+    "no": "Kjører når varmepumpen bytter mellom f.eks. varme, varmtvann og av.",
+    "nl": "Start wanneer de warmtepomp wisselt tussen bijv. verwarmen, warm water en uit."
+  },
+  "tokens": [
+    {
+      "type": "string",
+      "name": "status_heatpump",
+      "title": {
+        "en": "status",
+        "sv": "status",
+        "da": "status",
+        "no": "status",
+        "nl": "status"
+      },
+      "example": {
+        "en": "Hot water",
+        "sv": "Varmvatten",
+        "da": "Varmt vand",
+        "no": "Varmtvann",
+        "nl": "Warm water"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=f-smo20|f-smo40|f-vvm225|f-vvm310|f-vvm320|f-vvm325|f-vvm500|f1145|f1155|f1245|f1255|f1345|f1355|f370|f470|f730|f750|s1155|s1156|s1255|s1256|s735|smo-s40|vvm-s320|vvm-s325|vvm-s500"
+    }
+  ]
+}

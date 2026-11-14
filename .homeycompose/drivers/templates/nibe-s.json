@@ -1,0 +1,98 @@
+{
+  "images": {
+    "small": "/drivers/s-series/assets/images/small.png",
+    "large": "/drivers/s-series/assets/images/large.png",
+    "xlarge": "/drivers/s-series/assets/images/xlarge.png"
+  },
+  "settings": [
+    {
+      "id": "firmware",
+      "type": "label",
+      "label": {
+        "en": "Firmware",
+        "sv": "Programvara",
+        "da": "Firmware",
+        "no": "Firmware",
+        "nl": "Firmware"
+      },
+      "value": ""
+    },
+    {
+      "id": "serialNumber",
+      "type": "label",
+      "label": {
+        "en": "Serial number",
+        "sv": "Serienummer",
+        "da": "Serienummer",
+        "no": "Serienummer",
+        "nl": "Serienummer"
+      },
+      "value": ""
+    },
+    {
+      "id": "fetchIntervall",
+      "type": "number",
+      "label": {
+        "en": "Interval in minutes to fetch data",
+        "sv": "Intervall i minuter för hämtning av data",
+        "da": "Interval i minutter for hentning af data",
+        "no": "Intervall i minutter for henting av data",
+        "nl": "Interval in minuten om data op te halen"
+      },
+      "min": 5,
+      "value": 5
+    },
+    {
+      "id": "voltage",
+      "type": "number",
+      "label": {
+        "en": "Voltage per phase",
+        "sv": "Spänning per fas",
+        "da": "Spænding pr. fase",
+        "no": "Spenning per fase",
+        "nl": "Spanning per fase"
+      },
+      "value": 230,
+      "min": 100,
+      "max": 260,
+      "highlight": true,
+      "hint": {
+        "en": "Used to estimate power from the phase currents. 230 V in most of Europe, also for 3x400 V installations.",
+        "sv": "Används för att uppskatta effekten från fasströmmarna. 230 V i större delen av Europa, även för 3x400 V-installationer.",
+        "da": "Bruges til at estimere effekten ud fra fasestrømmene. 230 V i det meste af Europa, også for 3x400 V-installationer.",
+        "no": "Brukes til å anslå effekten fra fasestrømmene. 230 V i det meste av Europa, også for 3x400 V-installasjoner.",
+        "nl": "Gebruikt om het vermogen te schatten uit de fasestromen. 230 V in het grootste deel van Europa, ook bij 3x400 V-installaties."
+      }
+    },
+    {
+      "id": "powerFactor",
+      "type": "number",
+      "label": {
+        "en": "Power factor",
+        "sv": "Effektfaktor",
+        "da": "Effektfaktor",
+        "no": "Effektfaktor",
+        "nl": "Vermogensfactor"
+      },
+      "value": 0.95,
+      "min": 0,
+      "max": 1,
+      "highlight": true
+    },
+    {
+      "id": "heating_offset",
+      "type": "number",
+      "label": {
+        "en": "Heating Offset",
+        "sv": "Värmejustering",
+        "no": "Varmejustering",
+        "da": "Varmejustering",
+        "nl": "Verwarmingscompensatie"
+      },
+      "value": 0,
+      "min": -10,
+      "max": 10,
+      "step": 1
+    }
+  ]
+}

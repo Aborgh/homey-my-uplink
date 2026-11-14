@@ -43,7 +43,6 @@ class FSeriesDevice extends OAuth2Device {
         FSeriesParameterIds.AIR_VELOCITY_SENSOR,
         // Removed for now since it doesn't return the correct value
         // ParameterIds.ELECTRIC_ADDITION_STATUS
-        FSeriesParameterIds.SET_POINT_TEMP_F730,
         FSeriesParameterIds.SET_MAX_ELECTRICAL_ADD,
         FSeriesParameterIds.OPERATIONAL_MODE,
         FSeriesParameterIds.BRINE_PUMP_SPEED,
@@ -163,40 +162,12 @@ ${"#".repeat(deviceInfoHeader.length)}
                 throw new Error('Device does not support target temperature control');
             }
 
-            // Determine active setpoint parameter
-            const activeParam = this.getActiveSetPointParameterId();
-            let primaryTried = false;
-            let lastError;
-
-            const tryUpdate = async (parameterId) => {
-                if (parameterId == null) return;
-                primaryTried = true;
-                await this.requestQueue.queueParameterUpdate(parameterId, Number(temperature));
-                this.log(`Set target temperature via parameter ${parameterId}`);
-            };
-
-            try {
-                await tryUpdate(activeParam);
-            } catch (err) {
-                lastError = err;
-                // Fallback: try the other parameter
-                const alt = activeParam === FSeriesParameterIds.SET_POINT_TEMP_F730
-                    ? FSeriesParameterIds.SET_POINT_TEMP_1
-                    : FSeriesParameterIds.SET_POINT_TEMP_F730;
-                try {
-                    await tryUpdate(alt);
-                    // Switch internal mode if alternate succeeded
-                    this._useF730SetPoint = (alt === FSeriesParameterIds.SET_POINT_TEMP_F730);
-                    this.log(`Fallback succeeded using parameter ${alt}`);
-                } catch (altErr) {
-                    this.error(`Failed setting temperature on both parameters: primary ${activeParam} error: ${lastError?.message}, fallback ${altErr.message}`);
-                    throw altErr;
-                }
-            }
+            // 47015 is the minimum supply temperature, not a room setpoint, so never fall back to it.
+            await this.requestQueue.queueParameterUpdate(FSeriesParameterIds.SET_POINT_TEMP_1, Number(temperature));
 
             // Update capability after successful parameter write
             await this.setCapabilityValue('target_temperature.room', Number(temperature));
-            this.log(`Successfully set target temperature to ${temperature}°C (active param: ${this.getActiveSetPointParameterId()})`);
+            this.log(`Successfully set target temperature to ${temperature}°C`);
         } catch (error) {
             this.error(`Failed to set target temperature: ${error.message}`);
             throw error;

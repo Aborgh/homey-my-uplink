@@ -1,0 +1,9 @@
+{
+  "$extends": [
+    "nibe",
+    "nibe-f"
+  ],
+  "name": {
+    "en": "F1345"
+  }
+}
