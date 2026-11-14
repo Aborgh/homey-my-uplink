@@ -6,6 +6,7 @@ Transform your home's climate control with the Nibe MyUplink integration for Hom
 * Real-time monitoring of system temperatures, energy usage, and performance metrics
 * Smart temperature control with adjustable heating curves and operational modes
 * One-touch comfort boost for ventilation and hot water
+* Fireplace mode for S-series with ventilation (e.g. S735): lowers the ventilation for a while when you light the wood stove
 * Energy optimization through detailed performance insights
 * Seamless integration with Homey's automation capabilities
 

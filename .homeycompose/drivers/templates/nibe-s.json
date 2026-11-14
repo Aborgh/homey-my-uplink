@@ -93,6 +93,66 @@
       "min": -10,
       "max": 10,
       "step": 1
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Advanced settings",
+        "sv": "Avancerade inställningar",
+        "no": "Avanserte innstillinger",
+        "da": "Avancerede indstillinger",
+        "nl": "Geavanceerde instellingen"
+      },
+      "children": [
+        {
+          "id": "fireplace_mode_enabled",
+          "type": "checkbox",
+          "label": {
+            "en": "Show fireplace mode button",
+            "sv": "Visa knapp för kaminläge",
+            "no": "Vis knapp for peismodus",
+            "da": "Vis knap for pejsetilstand",
+            "nl": "Knop voor haardmodus tonen"
+          },
+          "hint": {
+            "en": "Fireplace mode sets the ventilation to Speed 1 for a while, then restores the previous ventilation mode. Gives a better draft when lighting a wood stove. Set Speed 1 to 0% in the heat pump to turn the fan off. Requires a heat pump with ventilation, e.g. S735.",
+            "sv": "Kaminläge sätter ventilationen på Hastighet 1 en stund och återställer sedan det tidigare ventilationsläget. Ger bättre drag när du tänder brasan. Sätt Hastighet 1 till 0 % i värmepumpen för att stänga av fläkten. Kräver en värmepump med ventilation, t.ex. S735.",
+            "no": "Peismodus setter ventilasjonen på Hastighet 1 en stund, og gjenoppretter deretter forrige ventilasjonsmodus. Gir bedre trekk når du tenner i peisen. Sett Hastighet 1 til 0 % i varmepumpen for å slå av viften. Krever en varmepumpe med ventilasjon, f.eks. S735.",
+            "da": "Pejsetilstand sætter ventilationen på Hastighed 1 et stykke tid og gendanner derefter den tidligere ventilationstilstand. Giver bedre træk, når du tænder op i pejsen. Sæt Hastighed 1 til 0 % i varmepumpen for at slukke ventilatoren. Kræver en varmepumpe med ventilation, f.eks. S735.",
+            "nl": "Haardmodus zet de ventilatie een tijdje op Snelheid 1 en herstelt daarna de vorige ventilatiemodus. Geeft betere trek bij het aansteken van de houtkachel. Stel Snelheid 1 in op 0% in de warmtepomp om de ventilator uit te zetten. Vereist een warmtepomp met ventilatie, bijv. S735."
+          },
+          "value": false
+        },
+        {
+          "id": "fireplace_mode_minutes",
+          "type": "number",
+          "label": {
+            "en": "Fireplace mode duration",
+            "sv": "Tid för kaminläge",
+            "no": "Varighet for peismodus",
+            "da": "Varighed for pejsetilstand",
+            "nl": "Duur van haardmodus"
+          },
+          "units": {
+            "en": "min"
+          },
+          "value": 20,
+          "min": 1,
+          "max": 240,
+          "step": 1
+        }
+      ]
     }
-  ]
+  ],
+  "capabilitiesOptions": {
+    "state_button.fireplace_mode": {
+      "title": {
+        "en": "Fireplace mode",
+        "sv": "Kaminläge",
+        "no": "Peismodus",
+        "da": "Pejsetilstand",
+        "nl": "Haardmodus"
+      }
+    }
+  }
 }
