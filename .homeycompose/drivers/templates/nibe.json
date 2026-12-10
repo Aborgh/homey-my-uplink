@@ -204,6 +204,15 @@
         "nl": "Compressor 2 status"
       }
     },
+    "measure_power.internal_addition": {
+      "title": {
+        "en": "Power internal add. heat",
+        "sv": "Effekt intern tillsats",
+        "da": "Effekt intern tilsætning",
+        "no": "Effekt intern tilsetning",
+        "nl": "Vermogen interne bijverwarming"
+      }
+    },
     "measure_compressor_starts.ep15": {
       "title": {
         "en": "Compressor 2 starts",

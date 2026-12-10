@@ -1,0 +1,15 @@
+{
+  "title": {
+    "en": "Internal add. heat",
+    "sv": "Intern tillsats",
+    "no": "Intern tilsetning",
+    "da": "Intern tilsætning",
+    "nl": "Interne bijverwarming"
+  },
+  "uiComponent": "sensor",
+  "setable": false,
+  "getable": true,
+  "icon": "/assets/electric_meter.svg",
+  "units": "char",
+  "type": "string"
+}
