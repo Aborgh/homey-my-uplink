@@ -459,6 +459,12 @@ class NibeHeatpumpApp extends OAuth2App {
             this.log(`Checking if ventilation boost is active: ${isActive}`);
             return isActive;
         });
+
+        this.homey.flow.getConditionCard('alarm-active-condition').registerRunListener(async ({ device }) => {
+            const isActive = device.alarms?.isActive();
+            if (isActive === null || isActive === undefined) throw new Error('Alarm status not available yet');
+            return isActive;
+        });
     }
 }
 

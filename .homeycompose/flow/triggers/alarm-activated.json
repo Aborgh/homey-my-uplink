@@ -1,0 +1,67 @@
+{
+  "id": "alarm-activated",
+  "title": {
+    "en": "An alarm was activated",
+    "sv": "Ett larm aktiverades",
+    "no": "En alarm ble aktivert",
+    "da": "En alarm blev aktiveret",
+    "nl": "Er is een alarm geactiveerd"
+  },
+  "hint": {
+    "en": "Fires once for every new alarm. Checked at each fetch interval.",
+    "sv": "Körs en gång för varje nytt larm. Kontrolleras vid varje hämtningsintervall.",
+    "no": "Kjøres én gang for hver ny alarm. Sjekkes ved hvert henteintervall.",
+    "da": "Udløses én gang for hver ny alarm. Kontrolleres ved hvert henteinterval.",
+    "nl": "Wordt eenmaal per nieuw alarm geactiveerd. Gecontroleerd bij elk ophaalinterval."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=f1145|f1245|f1155|f1255|f1345|f1355|f370|f470|f730|f750|f-smo20|f-smo40|f-vvm225|f-vvm310|f-vvm320|f-vvm325|f-vvm500|s1155|s1255|s1156|s1256|s735|smo-s40|vvm-s320|vvm-s325|vvm-s500"
+    }
+  ],
+  "tokens": [
+    {
+      "type": "string",
+      "name": "header",
+      "title": {
+        "en": "Alarm",
+        "sv": "Larm",
+        "no": "Alarm",
+        "da": "Alarm",
+        "nl": "Alarm"
+      },
+      "example": {
+        "en": "Low brine out temp",
+        "sv": "Låg köldbärare ut",
+        "no": "Lav kuldebærer ut",
+        "da": "Lav brine ud",
+        "nl": "Lage brine uit temp"
+      }
+    },
+    {
+      "type": "string",
+      "name": "description",
+      "title": {
+        "en": "Description",
+        "sv": "Beskrivning",
+        "no": "Beskrivelse",
+        "da": "Beskrivelse",
+        "nl": "Beschrijving"
+      }
+    },
+    {
+      "type": "number",
+      "name": "alarm_number",
+      "title": {
+        "en": "Alarm number",
+        "sv": "Larmnummer",
+        "no": "Alarmnummer",
+        "da": "Alarmnummer",
+        "nl": "Alarmnummer"
+      },
+      "example": 183
+    }
+  ]
+}
