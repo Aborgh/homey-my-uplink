@@ -45,6 +45,7 @@ test('a VVM 310 with an F2120 reports the outdoor unit and its own power reading
         'measure_frequency.compressor_requested': 40,
         'measure_fan_speed.outdoor_unit': 457,
         'measure_defrosting': 2,
+        'status_defrosting': '2',
         'measure_priority': 20,
         'status_heatpump': 'Hot water',
         'status_heating_medium_pump': 'On',
@@ -70,4 +71,19 @@ test('outdoor unit readings use the units the heat pump reports', () => {
     const options = json('.homeycompose/drivers/templates/nibe.json').capabilitiesOptions;
     assert.equal(options['measure_fan_speed.outdoor_unit'].units.en, 'rpm');
     assert.equal(options['measure_pressure.low'].units.en, 'bar');
+});
+
+test('defrosting has a named value for everything the outdoor unit sends', () => {
+    const capability = json('.homeycompose/capabilities/status_defrosting.json');
+    assert.equal(capability.type, 'enum');
+    assert.deepEqual(capability.values.map(({ id, title }) => [id, title.en, title.da]), [
+        ['0', 'No', 'Nej'],
+        ['1', 'Active', 'Aktiv'],
+        ['2', 'Passive', 'Passiv'],
+    ]);
+});
+
+test('defrosting stays an enum id when myUplink names the value', () => {
+    const points = [{ parameterId: '44703', value: 1, enumValues: [{ value: '1', text: 'Defrosting' }] }];
+    assert.equal(readPoints(points, MODELS['f-vvm310']).values.status_defrosting, '1');
 });

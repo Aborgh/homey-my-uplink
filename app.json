@@ -14336,13 +14336,13 @@
     "measure_defrosting": {
       "type": "number",
       "title": {
-        "en": "Defrosting",
-        "sv": "Avfrostning",
-        "da": "Afrimning",
-        "no": "Avriming",
-        "nl": "Ontdooien"
+        "en": "Defrosting (number)",
+        "sv": "Avfrostning (nummer)",
+        "da": "Afrimning (tal)",
+        "no": "Avriming (tall)",
+        "nl": "Ontdooien (nummer)"
       },
-      "uiComponent": "sensor",
+      "uiComponent": null,
       "getable": true,
       "setable": false,
       "icon": "/assets/measure_temperature.svg",
@@ -14516,6 +14516,52 @@
       "icon": "/assets/compressor.svg",
       "units": "char",
       "type": "string"
+    },
+    "status_defrosting": {
+      "type": "enum",
+      "title": {
+        "en": "Defrosting",
+        "sv": "Avfrostning",
+        "da": "Afrimning",
+        "no": "Avriming",
+        "nl": "Ontdooien"
+      },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "icon": "/assets/measure_temperature.svg",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "No",
+            "sv": "Nej",
+            "da": "Nej",
+            "no": "Nei",
+            "nl": "Nee"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "Active",
+            "sv": "Aktiv",
+            "da": "Aktiv",
+            "no": "Aktiv",
+            "nl": "Actief"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "Passive",
+            "sv": "Passiv",
+            "da": "Passiv",
+            "no": "Passiv",
+            "nl": "Passief"
+          }
+        }
+      ]
     },
     "status_heating_medium_pump": {
       "title": {

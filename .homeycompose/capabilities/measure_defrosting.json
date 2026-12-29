@@ -1,13 +1,13 @@
 {
   "type": "number",
   "title": {
-    "en": "Defrosting",
-    "sv": "Avfrostning",
-    "da": "Afrimning",
-    "no": "Avriming",
-    "nl": "Ontdooien"
+    "en": "Defrosting (number)",
+    "sv": "Avfrostning (nummer)",
+    "da": "Afrimning (tal)",
+    "no": "Avriming (tall)",
+    "nl": "Ontdooien (nummer)"
   },
-  "uiComponent": "sensor",
+  "uiComponent": null,
   "getable": true,
   "setable": false,
   "icon": "/assets/measure_temperature.svg",
