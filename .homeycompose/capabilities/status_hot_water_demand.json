@@ -1,0 +1,14 @@
+{
+  "title": {
+    "en": "Hot water demand",
+    "sv": "Varmvattenbehov",
+    "da": "Varmtvandsbehov",
+    "no": "Varmtvannsbehov",
+    "nl": "Warmwaterbehoefte"
+  },
+  "uiComponent": "sensor",
+  "setable": false,
+  "getable": true,
+  "icon": "/assets/measure_temperature.svg",
+  "type": "string"
+}

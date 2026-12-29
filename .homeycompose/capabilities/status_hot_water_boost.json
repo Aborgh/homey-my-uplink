@@ -1,0 +1,14 @@
+{
+  "title": {
+    "en": "Hot water boost status",
+    "sv": "Varmvatten boost status",
+    "da": "Varmtvands-boost status",
+    "no": "Varmtvannsboost status",
+    "nl": "Status warmwaterboost"
+  },
+  "uiComponent": "sensor",
+  "setable": false,
+  "getable": true,
+  "icon": "/assets/measure_temperature.svg",
+  "type": "string"
+}

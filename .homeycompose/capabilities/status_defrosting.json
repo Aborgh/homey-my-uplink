@@ -1,0 +1,46 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Defrosting",
+    "sv": "Avfrostning",
+    "da": "Afrimning",
+    "no": "Avriming",
+    "nl": "Ontdooien"
+  },
+  "uiComponent": "sensor",
+  "getable": true,
+  "setable": false,
+  "icon": "/assets/measure_temperature.svg",
+  "values": [
+    {
+      "id": "0",
+      "title": {
+        "en": "No",
+        "sv": "Nej",
+        "da": "Nej",
+        "no": "Nei",
+        "nl": "Nee"
+      }
+    },
+    {
+      "id": "1",
+      "title": {
+        "en": "Active",
+        "sv": "Aktiv",
+        "da": "Aktiv",
+        "no": "Aktiv",
+        "nl": "Actief"
+      }
+    },
+    {
+      "id": "2",
+      "title": {
+        "en": "Passive",
+        "sv": "Passiv",
+        "da": "Passiv",
+        "no": "Passiv",
+        "nl": "Passief"
+      }
+    }
+  ]
+}
