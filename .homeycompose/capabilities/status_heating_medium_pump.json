@@ -1,0 +1,14 @@
+{
+  "title": {
+    "en": "Heating medium pump status",
+    "sv": "Värmebärarpump status",
+    "da": "Varmemedium pumpe status",
+    "no": "Varmemedium pumpe status",
+    "nl": "Status verwarmingsmediumpomp"
+  },
+  "uiComponent": "sensor",
+  "setable": false,
+  "getable": true,
+  "icon": "/assets/fan_speed.svg",
+  "type": "string"
+}

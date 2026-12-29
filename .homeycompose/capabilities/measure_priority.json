@@ -1,0 +1,22 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Priority (number)",
+    "sv": "Prioritet (nummer)",
+    "da": "Prioritet (tal)",
+    "no": "Prioritet (tall)",
+    "nl": "Prioriteit (nummer)"
+  },
+  "uiComponent": "sensor",
+  "getable": true,
+  "setable": false,
+  "icon": "/assets/generic.svg",
+  "insights": true,
+  "desc": {
+    "en": "10 off, 20 hot water, 30 heating",
+    "sv": "10 från, 20 varmvatten, 30 värme",
+    "da": "10 fra, 20 varmt vand, 30 varme",
+    "no": "10 av, 20 varmtvann, 30 varme",
+    "nl": "10 uit, 20 warm water, 30 verwarming"
+  }
+}

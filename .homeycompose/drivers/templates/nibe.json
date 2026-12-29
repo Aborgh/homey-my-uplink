@@ -296,6 +296,138 @@
     },
     "measure_power": {
       "approximated": true
+    },
+    "measure_temperature.outdoor_average": {
+      "title": {
+        "en": "Average outdoor",
+        "sv": "Utomhus medel",
+        "da": "Udendørs gennemsnit",
+        "no": "Utendørs gjennomsnitt",
+        "nl": "Gemiddelde buitentemperatuur"
+      }
+    },
+    "measure_temperature.additional_heat": {
+      "title": {
+        "en": "Additional heat (BT63)",
+        "sv": "Tillsats (BT63)",
+        "da": "Tilskudsvarme (BT63)",
+        "no": "Tilleggsvarme (BT63)",
+        "nl": "Bijverwarming (BT63)"
+      }
+    },
+    "measure_temperature.outdoor_unit": {
+      "title": {
+        "en": "Outdoor unit air (BT28)",
+        "sv": "Utedel luft (BT28)",
+        "da": "Udedel luft (BT28)",
+        "no": "Utedel luft (BT28)",
+        "nl": "Buitenunit lucht (BT28)"
+      }
+    },
+    "measure_temperature.outdoor_unit_return": {
+      "title": {
+        "en": "Outdoor unit return (BT3)",
+        "sv": "Utedel retur (BT3)",
+        "da": "Udedel retur (BT3)",
+        "no": "Utedel retur (BT3)",
+        "nl": "Buitenunit retour (BT3)"
+      }
+    },
+    "measure_temperature.evaporator": {
+      "title": {
+        "en": "Evaporator",
+        "sv": "Förångare",
+        "da": "Fordamper",
+        "no": "Fordamper",
+        "nl": "Verdamper"
+      }
+    },
+    "measure_temperature.injection": {
+      "title": {
+        "en": "Injection",
+        "sv": "Insprutning",
+        "da": "Indsprøjtning",
+        "no": "Innsprøyting",
+        "nl": "Injectie"
+      }
+    },
+    "measure_temperature.low_pressure": {
+      "title": {
+        "en": "Low pressure (temperature)",
+        "sv": "Lågtryck (temperatur)",
+        "da": "Lavtryk (temperatur)",
+        "no": "Lavtrykk (temperatur)",
+        "nl": "Lage druk (temperatuur)"
+      }
+    },
+    "measure_temperature.high_pressure": {
+      "title": {
+        "en": "High pressure (temperature)",
+        "sv": "Högtryck (temperatur)",
+        "da": "Højtryk (temperatur)",
+        "no": "Høytrykk (temperatur)",
+        "nl": "Hoge druk (temperatuur)"
+      }
+    },
+    "measure_pressure.low": {
+      "title": {
+        "en": "Low pressure",
+        "sv": "Lågtryck",
+        "da": "Lavtryk",
+        "no": "Lavtrykk",
+        "nl": "Lage druk"
+      },
+      "units": {
+        "en": "bar",
+        "sv": "bar",
+        "da": "bar",
+        "no": "bar",
+        "nl": "bar"
+      },
+      "decimals": 1
+    },
+    "measure_frequency.compressor_requested": {
+      "title": {
+        "en": "Requested compressor frequency",
+        "sv": "Begärd kompressorfrekvens",
+        "da": "Ønsket kompressorfrekvens",
+        "no": "Ønsket kompressorfrekvens",
+        "nl": "Gevraagde compressorfrequentie"
+      }
+    },
+    "measure_fan_speed.outdoor_unit": {
+      "title": {
+        "en": "Outdoor unit fan",
+        "sv": "Utedel fläkt",
+        "da": "Udedel blæser",
+        "no": "Utedel vifte",
+        "nl": "Buitenunit ventilator"
+      },
+      "units": {
+        "en": "rpm",
+        "sv": "rpm",
+        "da": "o/min",
+        "no": "o/min",
+        "nl": "rpm"
+      }
+    },
+    "measure_operating_hours.hot_water": {
+      "title": {
+        "en": "Operating hours, hot water",
+        "sv": "Drifttid varmvatten",
+        "da": "Driftstimer, varmt vand",
+        "no": "Driftstimer, varmtvann",
+        "nl": "Bedrijfsuren warm water"
+      }
+    },
+    "measure_power.heat_capacity": {
+      "title": {
+        "en": "Heat capacity (max now)",
+        "sv": "Värmekapacitet (max nu)",
+        "da": "Varmekapacitet (maks. nu)",
+        "no": "Varmekapasitet (maks. nå)",
+        "nl": "Warmtecapaciteit (max. nu)"
+      }
     }
   },
   "platforms": [

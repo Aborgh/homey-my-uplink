@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Operating hours",
+    "sv": "Drifttid",
+    "da": "Driftstimer",
+    "no": "Driftstimer",
+    "nl": "Bedrijfsuren"
+  },
+  "uiComponent": "sensor",
+  "getable": true,
+  "setable": false,
+  "icon": "/assets/clock.svg",
+  "insights": true,
+  "units": "h"
+}

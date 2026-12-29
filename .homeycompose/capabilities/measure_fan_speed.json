@@ -17,5 +17,6 @@
     "nl": "Huidige ventilatorsnelheid"
   },
   "units": "%",
-  "icon": "/assets/fan_speed.svg"
+  "icon": "/assets/fan_speed.svg",
+  "insights": true
 }
